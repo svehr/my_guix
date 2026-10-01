@@ -190,7 +190,17 @@
                              "tmux-gsn.sh" #:recursive? #t))
                (".local/bin/annex+mr-register_repo.sh"
                 ,(local-file (path-to-zk-store "2020-02-26_07.59.37.197_UTC--mirs@wrucon.org/annex+mr-register_repo.sh")
-                             "annex+mr-register_repo.sh" #:recursive? #t))))
+                             "annex+mr-register_repo.sh" #:recursive? #t))
+               ;; helix
+               (".config/helix/config.toml"
+                ,(local-file (path-to-files "helix/config.toml")
+                             "helix++config.toml"))
+               (".config/helix/languages.toml"
+                ,(local-file (path-to-files "helix/languages.toml")
+                             "helix++languages.toml"))
+               (".local/bin/lldb_dap_rustc_primer.py"
+                ,(local-file (path-to-files "helix/lldb_dap_rustc_primer.py")
+                             "helix++lldb_dap_rustc_primer.py" #:recursive? #t))))
 
     (service home-gpg-agent-service-type
              (home-gpg-agent-configuration
