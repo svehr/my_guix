@@ -16,6 +16,7 @@
  #:use-module (gnu packages cups)
  #:use-module (gnu packages curl)
  #:use-module (gnu packages cpio)
+ #:use-module (gnu packages disk)
  #:use-module (gnu packages emacs)
  #:use-module (gnu packages fonts)
  #:use-module (gnu packages freedesktop)
@@ -327,6 +328,7 @@
       neovim
       openssh
       pastel
+      parted
       plocate
       pipewire
       pinentry
