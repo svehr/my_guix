@@ -28,6 +28,7 @@
  #:use-module (gnu packages linux)
  #:use-module (gnu packages lisp)
  #:use-module (gnu packages lisp-xyz)
+ #:use-module (gnu packages lsof)
  #:use-module (gnu packages moreutils)
  #:use-module (gnu packages package-management)
  #:use-module (gnu packages pdf)
@@ -322,6 +323,7 @@
       inkscape
       lem
       lshw
+      lsof
       moreutils
       mpv
       myrepos
