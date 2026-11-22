@@ -195,12 +195,13 @@
                (".config/helix/config.toml"
                 ,(local-file (path-to-files "helix/config.toml")
                              "helix++config.toml"))
-               (".config/helix/languages.toml"
-                ,(local-file (path-to-files "helix/languages.toml")
-                             "helix++languages.toml"))
-               (".local/bin/lldb_dap_rustc_primer.py"
-                ,(local-file (path-to-files "helix/lldb_dap_rustc_primer.py")
-                             "helix++lldb_dap_rustc_primer.py" #:recursive? #t))))
+               ;; (".config/helix/languages.toml"
+               ;;  ,(local-file (path-to-files "helix/languages.toml")
+               ;;               "helix++languages.toml"))
+               ;; (".local/bin/lldb_dap_rustc_primer.py"
+               ;;  ,(local-file (path-to-files "helix/lldb_dap_rustc_primer.py")
+               ;;               "helix++lldb_dap_rustc_primer.py" #:recursive? #t))
+               ))
 
     (service home-gpg-agent-service-type
              (home-gpg-agent-configuration
