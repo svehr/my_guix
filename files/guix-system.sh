@@ -1,7 +1,7 @@
 #!/bin/sh
 
 config_dir="${HOME}/my_guix"
-config="config/system/slimbook.scm"
+config="config/system/framework_13_pro.scm"
 
 function usage {
     echo "available commands:"

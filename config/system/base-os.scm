@@ -109,9 +109,9 @@
       "# The timestamps can be used to cache successful sudo attempts for future attempts."
 
       "# A successful attempt is \"cached\" for 10 minutes."
-      "Defaults:slim timestamp_timeout = 10"
+      "Defaults:fram timestamp_timeout = 10"
       "# A successful attempt is  \"cached\" globally (and not per tty or parent process id)."
-      "Defaults:slim timestamp_type = global"
+      "Defaults:fram timestamp_type = global"
 
       "# Allow sudo for root user and users in `wheel` group."
       "root ALL=(ALL) ALL"
@@ -130,7 +130,7 @@
    (initrd microcode-initrd)
    (firmware (list linux-firmware))
 
-   (host-name "sliook")
+   (host-name "fw13pro")
    (timezone "Europe/Berlin")
    (locale "en_US.utf8")
    (name-service-switch %mdns-host-lookup-nss)
@@ -146,7 +146,7 @@
       (list
        (menu-entry
         (label "Guix (/boot edit)")
-        (device (uuid "E10E-A388" 'fat))
+        (device (uuid "0C15-4400" 'fat))
         (linux "/bzImage")
         (linux-arguments '("root=/dev/mapper/root"))
         (initrd "/initrd.img"))))))
@@ -154,7 +154,7 @@
    (mapped-devices
     (list
      (mapped-device
-      (source (uuid "df734b11-22b2-43d8-8661-1117aaad7078"))
+      (source (uuid "048d6ba5-a449-465d-90ff-fe8251e31ecb"))
       (target "root")
       (type luks-device-mapping))))
 
@@ -168,7 +168,7 @@
                          (dependencies mapped-devices))
                         (file-system
                          (mount-point "/boot")
-                         (device (uuid "E10E-A388" 'fat))
+                         (device (uuid "0C15-4400" 'fat))
                          (type "vfat"))
                         %base-file-systems))
 
@@ -176,7 +176,7 @@
     (append
      (list
       (user-account
-       (name "slim")
+       (name "fram")
        (group "users")
        (supplementary-groups
         '("adbusers"  ;; adb (android)
@@ -206,7 +206,7 @@
      ;; networking / bluetooth
      (service wpa-supplicant-service-type
               (wpa-supplicant-configuration
-               (interface "wlp2s0")
+               (interface "wlp0s20f3")
                (config-file "/etc/wpa_supplicant.conf")))
      (service bluetooth-service-type
               (bluetooth-configuration (auto-enable? #t)))
