@@ -327,6 +327,7 @@
       neovim
       openssh
       pastel
+      parted
       plocate
       pipewire
       pinentry
