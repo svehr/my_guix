@@ -66,6 +66,7 @@
     "sbcl-stumpwm-ttf-fonts"
     "sbcl-stumpwm-wifi"
     "scsh"
+    "signal-desktop"
     "steam"
     "strace"
     "supercollider"
