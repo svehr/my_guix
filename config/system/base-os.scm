@@ -22,6 +22,7 @@
  #:use-module (gnu packages freedesktop)
  #:use-module (gnu packages glib)
  #:use-module (gnu packages gnupg)
+ #:use-module (gnu packages haskell-apps)
  #:use-module (gnu packages image-viewers)
  #:use-module (gnu packages inkscape)
  #:use-module (gnu packages librewolf)
@@ -314,6 +315,7 @@
       font-juliamono
       gcc-toolchain
       git
+      git-annex
       gnupg
       google-chrome-stable
       helix
