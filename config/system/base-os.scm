@@ -355,6 +355,7 @@
       unrar
       unzip
       util-linux
+      wipe
       wireplumber
       xclip
       xev
