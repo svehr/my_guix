@@ -8,7 +8,9 @@
  #:use-module (gnu packages admin)
  #:use-module (gnu packages android)
  #:use-module (gnu packages audio)
+ #:use-module (gnu packages autotools)
  ;; #:use-module (gnu packages chromium)
+ #:use-module (gnu packages cmake)
  #:use-module (gnu packages code)
  #:use-module (gnu packages compression)
  #:use-module (gnu packages commencement)
@@ -300,6 +302,7 @@
      (list
       bluez
       brightnessctl
+      cmake
       cpio
       cups
       curl
@@ -324,8 +327,10 @@
       htop
       inkscape
       lem
+      libtool
       lshw
       lsof
+      (@ (gnu packages base) gnu-make)
       moreutils
       mpv
       myrepos
@@ -333,6 +338,7 @@
       openssh
       pastel
       parted
+      (@ (gnu packages perl) perl)
       plocate
       pipewire
       pinentry
