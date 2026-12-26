@@ -173,6 +173,25 @@
                       #~(begin
                           (use-modules (guix build utils))
                           (apply invoke #$path-to-exe (cdr (command-line))))))))
+               ;; agent sandbox
+               (".local/bin/agent-box.sh"
+                ,(local-file (path-to-files "agent-box.sh")
+                             "agent-box.sh" #:recursive? #t))
+               (".local/bin/agent-box-manifest.sh"
+                ,(local-file (path-to-files "agent-box-manifest.sh")
+                             "agent-box-manifest.sh" #:recursive? #t))
+               (".local/bin/agent-box-manifest-path.sh"
+                ,(local-file (path-to-files "agent-box-manifest-path.sh")
+                             "agent-box-manifest-path.sh" #:recursive? #t))
+               (".local/bin/agent-box-clone.sh"
+                ,(local-file (path-to-files "agent-box-clone.sh")
+                             "agent-box-clone.sh" #:recursive? #t))
+               (".local/bin/agent-box-git.sh"
+                ,(local-file (path-to-files "agent-box-git.sh")
+                             "agent-box-git.sh" #:recursive? #t))
+               (".config/agent-box/base.scm"
+                ,(local-file (path-to-files "agent-box-base.scm")
+                             "agent-box-base.scm" #:recursive? #t))
                ;; zk files
                (".local/bin/wget1.sh"
                 ,(local-file (path-to-zk-store "2021-01-07_13.46.33.585_UTC--mirs@wrucon.org/wget1.sh")
