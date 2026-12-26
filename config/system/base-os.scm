@@ -295,7 +295,8 @@
                                                               (q #C1FD53E5D4CE971933EC50C9F307AE2171A2D3B52C804642A7A35F84F3A4EA98#)))"))
                                            %default-authorized-guix-keys))
                                   (channels my-channels)
-                                  (guix (guix-for-channels my-channels)))))))
+                                  ;; (guix (guix-for-channels my-channels))
+                                  )))))
 
    (packages
     (append
