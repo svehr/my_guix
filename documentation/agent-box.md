@@ -11,6 +11,8 @@
   - Clone a project to the `~/agents` directory
   - Add remote `agent` pointing to the clone in the `~/agents` directory
   - In the clone the local remote is called `local-origin`
+- `agent-box-update.sh`
+  - Update the agent clone
 - `agent-box-manifest.sh`
   - Add some packages to the sandbox
 
@@ -51,4 +53,10 @@ agent-box.sh claude
 ```sh
 cd PATH/TO/SOME/PROJECT
 git fetch agent BRANCH
+```
+
+#### Update the clone
+```sh
+cd PATH/TO/SOME/PROJECT
+agent-box-update.sh
 ```

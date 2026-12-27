@@ -187,6 +187,9 @@
                (".local/bin/agent-box-clone.sh"
                 ,(local-file (path-to-files "agent-box-clone.sh")
                              "agent-box-clone.sh" #:recursive? #t))
+               (".local/bin/agent-box-update.sh"
+                ,(local-file (path-to-files "agent-box-update.sh")
+                             "agent-box-update.sh" #:recursive? #t))
                (".local/bin/agent-box-git.sh"
                 ,(local-file (path-to-files "agent-box-git.sh")
                              "agent-box-git.sh" #:recursive? #t))
