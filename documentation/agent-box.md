@@ -10,6 +10,7 @@
 - `agent-box-clone.sh`
   - Clone a project to the `~/agents` directory
   - Add remote `agent` pointing to the clone in the `~/agents` directory
+  - In the clone the local remote is called `local-origin`
 - `agent-box-manifest.sh`
   - Add some packages to the sandbox
 

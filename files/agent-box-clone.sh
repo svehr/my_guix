@@ -53,7 +53,8 @@ fi
 
 # --no-hardlinks: otherwise both repositories would share the same files on
 # disk, and the agent could damage yours.
-git clone --no-hardlinks -- "$root" "$target"
+# `--origin local-origin`: so that we can keep the same remote names in the clone
+git clone --no-hardlinks --origin local-origin -- "$root" "$target"
 
 if [ -z "$remote" ]; then
   git remote add agent "$target"
