@@ -14,6 +14,7 @@ eval "$(guix package --search-paths \
 export PATH=${HOME}/.local/bin:$PATH
 export PATH=/bin:$PATH
 mkdir -p "${HOME}/.vnode" && export PATH=${HOME}/.vnode/bin:$PATH
+mkdir -p "$HOME/.local/npm-global" && export npm_config_prefix="$HOME/.local/npm-global" && export PATH="$npm_config_prefix/bin:$PATH"
 export PATH=${HOME}/.cargo/bin:$PATH
 
 # Prepend setuid programs.
