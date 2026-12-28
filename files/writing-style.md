@@ -1,0 +1,107 @@
+# Writing style
+
+These rules apply to commit messages, PR descriptions, code comments and docs.
+If a project has its own rules for these, follow the project's rules where
+they differ.
+
+- Be concise by leaving out unimportant points, not by leaving out words.
+  Use complete, grammatical sentences with normal articles and verbs.
+- Use common words. Do not invent terms or abbreviations.
+- Name things exactly: the real file, function or setting, not a nickname
+  from the current session.
+- Do not use arrows, symbols or strings of nouns in place of sentences.
+- If several points share the same beginning, write it once with a colon and
+  put the points in a list below it.
+- Do not copy the style of existing text that breaks these rules.
+
+## Commit messages, PR descriptions and code comments
+
+Write for a developer who knows the project overall but is not an expert in
+the area being changed. Do not explain the project's basics. Do explain
+behavior or constraints that only someone working in this area would know.
+
+Commit messages:
+
+- Subject: imperative mood, under 70 characters, says what changes.
+- Body: explain why the change is needed: the problem, its effect, and the
+  reason for this approach if another one would seem more obvious.
+- If the commit is not small, also summarize what changes in behavior or
+  structure. Do not go file by file.
+- Leave out how the code works unless the diff would be hard to follow.
+- Skip the body if the subject already makes the reason clear.
+
+PR descriptions:
+
+- Follow the commit message rules, covering the PR as a whole.
+- Mention anything reviewers should check carefully, and how it was tested.
+
+Code comments:
+
+- Explain why the code is the way it is, not what the next line does.
+- Describe the current code. Do not refer to earlier versions or to the
+  conversation that led to the change.
+- Put one thought on each line, and do not break a sentence across lines.
+  If a sentence exceeds the project's line length limit, shorten it or split
+  it into two sentences. Break it only if neither works.
+  A list after a colon does not count as breaking a sentence.
+
+## Documentation
+
+Write for a developer who is new to the project.
+
+- Start with what the thing is and when a reader needs it.
+- Explain project-specific terms the first time they appear.
+- Describe how it works now, not how it came to be.
+
+## Example commit message
+
+Bad:
+
+```text
+fix: retry-gate race, stale tok → 401 loop, now single-flight
+```
+
+Good:
+
+```text
+Prevent repeated login failures when a token expires
+
+Users were logged out at random when several requests found the same
+expired token. Each request tried to refresh it, but the server accepts
+a refresh token only once, so all but the first failed. Requests now
+share a single refresh.
+```
+
+## Example code comment
+
+Bad:
+
+```text
+// The server accepts a refresh token only once, so all
+// requests must share a single refresh. Otherwise every
+// request after the first one fails.
+```
+
+Good:
+
+```text
+// The server accepts a refresh token only once.
+// All requests must therefore share a single refresh.
+```
+
+## Example code comment with several points
+
+Bad:
+
+```text
+// Without the lock, two workers can process the same job.
+// Without the lock, the job counter can also be wrong.
+```
+
+Good:
+
+```text
+// Without the lock:
+// - two workers can process the same job.
+// - the job counter can be wrong.
+```

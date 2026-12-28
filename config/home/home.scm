@@ -202,6 +202,9 @@
                (".config/agent-box/sandbox-install-crit.sh"
                 ,(local-file (path-to-files "sandbox-install-crit.sh")
                              "sandbox-install-crit.sh" #:recursive? #t))
+               (".config/agent-box/writing-style.md"
+                ,(local-file (path-to-files "writing-style.md")
+                             "sandbox-writing-style.md" #:recursive? #t))
                ;; zk files
                (".local/bin/wget1.sh"
                 ,(local-file (path-to-zk-store "2021-01-07_13.46.33.585_UTC--mirs@wrucon.org/wget1.sh")
