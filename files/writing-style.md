@@ -10,6 +10,8 @@ they differ.
 - Name things exactly: the real file, function or setting, not a nickname
   from the current session.
 - Do not use arrows, symbols or strings of nouns in place of sentences.
+  Exception: if names or values map to each other, show the mapping with
+  arrows or a table instead of describing it in sentences.
 - If several points share the same beginning, write it once with a colon and
   put the points in a list below it.
 - Do not copy the style of existing text that breaks these rules.
@@ -44,6 +46,9 @@ Code comments:
   If a sentence exceeds the project's line length limit, shorten it or split
   it into two sentences. Break it only if neither works.
   A list after a colon does not count as breaking a sentence.
+- If a comment makes several separate points, use a list with one item for
+  each point. Keep all sentences about the same point in the same item, for
+  example a step and the reason for it.
 
 ## Documentation
 
@@ -104,4 +109,41 @@ Good:
 // Without the lock:
 // - two workers can process the same job.
 // - the job counter can be wrong.
+```
+
+## Example code comment with a reason for one point
+
+Bad:
+
+```text
+// This function opens the log file and starts the workers.
+// The workers inherit the open file.
+// The file must therefore be opened first.
+```
+
+Good:
+
+```text
+// This function:
+// - opens the log file.
+//   This must happen first because the workers inherit the open file.
+// - starts the workers.
+```
+
+## Example code comment with a mapping
+
+Bad:
+
+```text
+// Files in "src" are copied to "lib", and files in "assets" are copied to
+// "share/assets".
+```
+
+Good:
+
+```text
+// The files are copied to these directories:
+//
+//   src/<file>       -> lib/<file>
+//   assets/<file>    -> share/assets/<file>
 ```
