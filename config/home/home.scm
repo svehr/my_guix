@@ -205,6 +205,9 @@
                (".config/agent-box/writing-style.md"
                 ,(local-file (path-to-files "writing-style.md")
                              "sandbox-writing-style.md" #:recursive? #t))
+               (".config/agent-box/commit-review.md"
+                ,(local-file (path-to-files "commit-review.md")
+                             "sandbox-commit-review.md" #:recursive? #t))
                ;; zk files
                (".local/bin/wget1.sh"
                 ,(local-file (path-to-zk-store "2021-01-07_13.46.33.585_UTC--mirs@wrucon.org/wget1.sh")
