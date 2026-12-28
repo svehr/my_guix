@@ -52,7 +52,7 @@ agent-box.sh
 # In the sandbox: Install Claude Code and Crit
 sandbox-install-claude.sh
 sandbox-install-crit.sh
-# Install some packages if necessary (npm should be set up already for global installtion by `agent-box.sh`)
+# Install some packages if necessary (npm should be set up already for global installation by `agent-box.sh`)
 npm install --global pnpm
 npm install -g --allow-scripts=pnpm
 ```
