@@ -120,6 +120,7 @@
 (define-key *top-map* (kbd "s-p") "exec dmenu_run")
 (define-key *top-map* (kbd "s-w") "exec firefox")
 (define-key *top-map* (kbd "s-W") "exec librewolf")
+(define-key *top-map* (kbd "s-r") "exec agent-box-reviews.sh 2>&1 | stumpish -e echo")
 (define-key *top-map* (kbd "s-e") "exec emacsclient -nc")
 (define-key *top-map* (kbd "s-E") "exec emacs --daemon")
 (define-key *top-map* (kbd "s-F1") "exec slock.sh")

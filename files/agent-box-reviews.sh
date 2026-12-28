@@ -26,5 +26,9 @@ if [ "${#urls[@]}" -eq 0 ]; then
   exit 0
 fi
 
+echo "Opening ${#urls[@]} review(s)."
+
 # LibreWolf runs in the background because it would otherwise block the terminal.
-librewolf "${urls[@]}" &
+# We discard its output because it would keep the output of this script open.
+# The key in .stumpwmrc would then not show the text above until LibreWolf is closed.
+librewolf "${urls[@]}" > /dev/null 2>&1 &

@@ -84,7 +84,7 @@ agent-box.sh claude
 
 #### Open the reviews in the browser
 
-Run this on the host.
+Run this on the host, or press `s-r` in StumpWM.
 
 ```sh
 agent-box-reviews.sh
