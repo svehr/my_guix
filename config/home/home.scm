@@ -80,6 +80,7 @@
     "font-google-noto-serif-cjk"
     "imagemagick"
     "jack2"  ;; overtone
+    "jq"  ;; agent-box-reviews.sh
     "leiningen"  ;; clojure ; overtone
     "libvterm"
     "lldb"  ;; lldb-dap
@@ -223,6 +224,9 @@
                (".local/bin/agent-box-update.sh"
                 ,(local-file (path-to-files "agent-box-update.sh")
                              "agent-box-update.sh" #:recursive? #t))
+               (".local/bin/agent-box-reviews.sh"
+                ,(local-file (path-to-files "agent-box-reviews.sh")
+                             "agent-box-reviews.sh" #:recursive? #t))
                (".local/bin/agent-box-git.sh"
                 ,(local-file (path-to-files "agent-box-git.sh")
                              "agent-box-git.sh" #:recursive? #t))

@@ -13,6 +13,8 @@
   - In the clone the local remote is called `local-origin`
 - `agent-box-update.sh`
   - Update the agent clone
+- `agent-box-reviews.sh`
+  - Open the Crit reviews of all sandboxes in LibreWolf
 - `agent-box-manifest.sh`
   - Add some packages to the sandbox
 
@@ -78,6 +80,14 @@ agent-box.sh claude
 # Ask Claude to do some changes and commit
 # Review the changes in Crit
 /crit
+```
+
+#### Open the reviews in the browser
+
+Run this on the host.
+
+```sh
+agent-box-reviews.sh
 ```
 
 #### Fetch changes from the clone
