@@ -41,7 +41,10 @@
 (concatenate-manifests
  (list
   (manifest (list sandbox-scripts))
+  ;; The sandbox has no access to the Guix daemon of the host.
+  ;; `guix repl` and `guix show` work without it, but `guix build` and `guix shell` do not.
   (specifications->manifest
    '("bash" "coreutils" "findutils" "diffutils" "grep" "sed" "gawk"
      "which" "less" "ncurses" "procps" "tar" "gzip" "patch" "make"
-     "git" "curl" "jq" "nss-certs" "ripgrep" "node" "neovim" "gcc-toolchain" "python"))))
+     "git" "curl" "jq" "nss-certs" "ripgrep" "node" "neovim" "gcc-toolchain" "python"
+     "guix" "shellcheck" "util-linux"))))
