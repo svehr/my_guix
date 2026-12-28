@@ -6,7 +6,11 @@ they differ.
 
 - Be concise by leaving out unimportant points, not by leaving out words.
   Use complete, grammatical sentences with normal articles and verbs.
-- Use common words. Do not invent terms or abbreviations.
+- Use common words. Do not invent terms.
+- Use an abbreviation only in one of these cases:
+  - It is common, such as "sth.".
+  - The readers know it well, for example because the project is about it.
+  - You explain it the first time and use it several times after that.
 - Name things exactly: the real file, function or setting, not a nickname
   from the current session.
 - Do not use arrows, symbols or strings of nouns in place of sentences.
@@ -75,6 +79,32 @@ Users were logged out at random when several requests found the same
 expired token. Each request tried to refresh it, but the server accepts
 a refresh token only once, so all but the first failed. Requests now
 share a single refresh.
+```
+
+## Example abbreviation
+
+This example is from a job scheduler, whose readers may not know "LRI". The
+readers of an app that manages leases may know it well. It would then need no
+explanation.
+
+Bad, because the abbreviation is not explained:
+
+```text
+If the LRI is too long, workers lose their jobs.
+```
+
+Bad, because the abbreviation is explained but not used again:
+
+```text
+If the lease renewal interval (LRI) is too long, workers lose their jobs.
+```
+
+Good:
+
+```text
+The lease renewal interval (LRI) is 10 seconds. If the LRI is too long,
+workers lose their jobs. If the LRI is too short, the server receives too
+many requests.
 ```
 
 ## Example code comment
