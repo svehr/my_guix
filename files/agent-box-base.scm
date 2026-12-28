@@ -45,7 +45,8 @@
 
 ;; These files are merged into /etc/claude-code/CLAUDE.md below.
 (define instructions
-  (list (agent-box-file "writing-style.md")
+  (list (agent-box-file "sandbox.md")
+        (agent-box-file "writing-style.md")
         (agent-box-file "commit-review.md")))
 
 ;; Claude Code reads /etc/claude-code/CLAUDE.md in every project.

@@ -1,0 +1,11 @@
+# Sandbox
+
+You run in a sandbox that can access only the current project and its own home directory.
+The project is a clone of my repository on the host.
+
+- Never push to any remote. Do not try it even if the remote is reachable over the network.
+- I fetch your commits from the clone, so a local commit is all you need to do.
+- Do not fetch from `local-origin` because it is not reachable.
+  I run `agent-box-update.sh` on the host to update the remote branches, such as `local-origin/master`.
+  If they look outdated, ask me to run it.
+- If a program is missing, ask me to add its package on the host with `agent-box-manifest.sh`.
