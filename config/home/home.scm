@@ -23,6 +23,39 @@
 (define (path-to-files string)
   (string-append (getenv "HOME") "/my_guix/files/" string))
 
+;; agent-box-base.scm copies these files into the sandbox.
+(define agent-box-sandbox-files
+  (map (lambda (name)
+         (list (string-append ".config/agent-box/" name)
+               (local-file (path-to-files name)
+                           (string-append "agent-box-container-" name)
+                           #:recursive? #t)))
+       '("sandbox-install-claude.sh"
+         "sandbox-install-crit.sh"
+         "claude-settings.json"
+         "sandbox.md"
+         "writing-style.md"
+         "commit-review.md")))
+
+;; `guix shell` caches the sandbox and rebuilds it only if a manifest changes.
+;; A change to one of the files above does not change the text of agent-box-base.scm.
+;; We therefore add the store paths of these files to the end of the manifest as comments.
+;; The store path of a file changes whenever its content changes.
+(define agent-box-base
+  (computed-file "agent-box-base.scm"
+    #~(begin
+        (use-modules (ice-9 binary-ports))
+        (call-with-output-file #$output
+          (lambda (out)
+            (put-bytevector
+             out (call-with-input-file
+                     #$(local-file (path-to-files "agent-box-base.scm")
+                                   "agent-box-base.scm")
+                   get-bytevector-all))
+            (for-each (lambda (file)
+                        (format out ";; ~a~%" file))
+                      (list #$@(map cadr agent-box-sandbox-files))))))))
+
 (home-environment
  (packages
   (specifications->packages
@@ -193,27 +226,8 @@
                (".local/bin/agent-box-git.sh"
                 ,(local-file (path-to-files "agent-box-git.sh")
                              "agent-box-git.sh" #:recursive? #t))
-               (".config/agent-box/base.scm"
-                ,(local-file (path-to-files "agent-box-base.scm")
-                             "agent-box-base.scm" #:recursive? #t))
-               (".config/agent-box/sandbox-install-claude.sh"
-                ,(local-file (path-to-files "sandbox-install-claude.sh")
-                             "sandbox-install-claude.sh" #:recursive? #t))
-               (".config/agent-box/sandbox-install-crit.sh"
-                ,(local-file (path-to-files "sandbox-install-crit.sh")
-                             "sandbox-install-crit.sh" #:recursive? #t))
-               (".config/agent-box/claude-settings.json"
-                ,(local-file (path-to-files "claude-settings.json")
-                             "sandbox-claude-settings.json" #:recursive? #t))
-               (".config/agent-box/sandbox.md"
-                ,(local-file (path-to-files "sandbox.md")
-                             "sandbox-sandbox.md" #:recursive? #t))
-               (".config/agent-box/writing-style.md"
-                ,(local-file (path-to-files "writing-style.md")
-                             "sandbox-writing-style.md" #:recursive? #t))
-               (".config/agent-box/commit-review.md"
-                ,(local-file (path-to-files "commit-review.md")
-                             "sandbox-commit-review.md" #:recursive? #t))
+               (".config/agent-box/base.scm" ,agent-box-base)
+               ,@agent-box-sandbox-files
                ;; zk files
                (".local/bin/wget1.sh"
                 ,(local-file (path-to-zk-store "2021-01-07_13.46.33.585_UTC--mirs@wrucon.org/wget1.sh")

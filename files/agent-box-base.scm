@@ -1,5 +1,7 @@
 ;; This manifest lists the packages and files that every sandbox gets.
 ;; Guix Home installs it as ~/.config/agent-box/base.scm.
+;; But it adds comments to the end of the installed file so that `guix shell` notices changed files.
+;; See `agent-box-base` in home.scm.
 (use-modules (guix gexp))
 
 (define (agent-box-file name)
