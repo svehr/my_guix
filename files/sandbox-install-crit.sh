@@ -3,6 +3,7 @@
 # Run this script inside the sandbox.
 # It skips what is already installed.
 # It also skips the plugin if Claude Code is not installed.
+# It always overwrites the config of Crit.
 # See https://github.com/tomasz-tomczyk/crit for more about Crit.
 set -eu
 
@@ -35,23 +36,23 @@ else
 fi
 
 # The settings below have these effects:
+# - "port" makes the first review use port 7777, the second one 7778 and so on.
+#   With a single port, only one review could be open at a time.
 # - "no_open" stops Crit from opening a browser because the sandbox has none.
 # - "no_update_check" stops Crit from looking for a new version at every start.
 # - "share_targets" lists the websites that a review can be uploaded to.
 #   The empty list turns sharing off.
 #   Without this setting, Crit offers its public site crit.md.
 config="$HOME/.crit.config.json"
-if [ ! -e "$config" ]; then
-  cat > "$config" <<'EOF'
+cat > "$config" <<'EOF'
 {
-  "port": 7777,
+  "port": "7777-7799",
   "no_open": true,
   "no_update_check": true,
   "share_targets": []
 }
 EOF
-  echo "Created $config."
-fi
+echo "Wrote $config."
 
 if ! command -v claude > /dev/null; then
   echo "Claude Code is not installed, skipped the Crit plugin."

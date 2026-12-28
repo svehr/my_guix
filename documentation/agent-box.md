@@ -45,7 +45,7 @@
    - Give Claude some instructions on how to write documentation, comments and commit / PR messages
    - Put into `/etc/claude-code/CLAUDE.md` (in the sandbox)
 - `commit-review.md`
-   - Tell Claude to let you review the commit message in Crit before it commits
+   - Tell Claude to let you review the commit message and the diff in Crit before it commits
    - Put into `/etc/claude-code/CLAUDE.md` (in the sandbox)
 
 ### How-To

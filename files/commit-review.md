@@ -1,3 +1,4 @@
 # Reviewing commits
 
-Do not commit before I have approved the commit message in `crit`.
+Do not commit before I have approved both the commit message and the diff in `crit`.
+Open both reviews at the same time.
