@@ -196,6 +196,12 @@
                (".config/agent-box/base.scm"
                 ,(local-file (path-to-files "agent-box-base.scm")
                              "agent-box-base.scm" #:recursive? #t))
+               (".config/agent-box/sandbox-install-claude.sh"
+                ,(local-file (path-to-files "sandbox-install-claude.sh")
+                             "sandbox-install-claude.sh" #:recursive? #t))
+               (".config/agent-box/sandbox-install-crit.sh"
+                ,(local-file (path-to-files "sandbox-install-crit.sh")
+                             "sandbox-install-crit.sh" #:recursive? #t))
                ;; zk files
                (".local/bin/wget1.sh"
                 ,(local-file (path-to-zk-store "2021-01-07_13.46.33.585_UTC--mirs@wrucon.org/wget1.sh")
