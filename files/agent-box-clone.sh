@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Create a separate clone of the current repository for the agent, and add it
-# as the remote "agent", so that you can fetch the agent's commits.
-# Run it on the host, inside your own repository:
+# Create a separate clone of the current repository for the agent.
+# The clone is added as the remote "agent", so that you can fetch the agent's commits.
+# Run this script on the host, inside the repository that you want to clone:
 #
 #   agent-box-clone.sh          clone to ~/agents/<name of the repository>
 #   agent-box-clone.sh NAME     clone to ~/agents/NAME
@@ -15,7 +15,8 @@ fail() {
 agents="$HOME/agents"
 mkdir -p "$agents"
 
-# You can not clone projects inside the "agents directory".
+# Repositories in ~/agents are clones that the agent can change.
+# Running git in them on the host is not safe, see agent-box-git.sh.
 if [[ "$(pwd -P)/" == "$(cd "$agents" && pwd -P)/"* ]]; then
   fail "run this in your own repository, not in $agents"
 fi
@@ -25,14 +26,16 @@ if ! root="$(git rev-parse --show-toplevel)"; then
 fi
 
 name="${1:-$(basename "$root")}"
-# Make sure that the target stays inside the "agents directory".
-# One dot at the start is fine (.dotfiles), but not "." itself or "..".
+# The target must stay inside ~/agents.
+# A name may start with one dot, for example ".dotfiles", but not with two dots.
+# The name ".." would be the parent directory of ~/agents.
+# Other names that start with two dots are harmless, but rejecting all of them is simpler.
 if [[ "$name" == */* || "$name" == . || "$name" == ..* ]]; then
   fail "not a valid name (must not contain a slash, be \".\" or start with \"..\"): $name"
 fi
 target="$agents/$name"
 
-# Check the resulting path as well, with ".." and symlinks resolved.
+# The target could still be a symlink that points outside of ~/agents.
 if [[ "$(realpath -m -- "$target")" != "$(realpath -m -- "$agents")/"* ]]; then
   fail "the target is not inside $agents: $target"
 fi
@@ -51,9 +54,12 @@ if [ -n "$(git status --porcelain)" ]; then
   fail "there are uncommitted changes, commit or stash them first"
 fi
 
-# --no-hardlinks: otherwise both repositories would share the same files on
-# disk, and the agent could damage yours.
-# `--origin local-origin`: so that we can keep the same remote names in the clone
+# We call `git clone` with the following options:
+# - `--no-hardlinks` keeps the files of the two repositories separate.
+#   Without `--no-hardlinks`, both repositories would share files on disk.
+#   The agent could then damage the original repository.
+# - `--origin local-origin` sets the name of the remote for the original repository.
+#   The name "origin" stays free for the "origin" remote of the original repository.
 git clone --no-hardlinks --origin local-origin -- "$root" "$target"
 
 if [ -z "$remote" ]; then

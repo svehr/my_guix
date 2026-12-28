@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
-# Run a command (default: bash) in a Guix container that can see only
-# the current directory and a separate, persistent sandbox home.
+# Run a command in a sandbox, which is a Guix container.
+# Of your files, the sandbox can access only the current directory.
+# It has its own home directory, which is kept between runs and shared by all projects.
 #
-#   agent-box.sh                        interactive shell
+#   agent-box.sh                        start an interactive shell (`bash`)
 #   agent-box.sh claude                 run an agent installed in the sandbox
 #
-# Extra packages for a project: create a list with agent-box-manifest.sh.
-# agent-box-manifest-path.sh prints where that list is.
+# To add packages for a project, create a package list with agent-box-manifest.sh.
+# agent-box-manifest-path.sh prints the path of that list.
 set -eu
 
 if ! command -v agent-box-manifest-path.sh > /dev/null; then
@@ -18,7 +19,8 @@ conf="$HOME/.config/agent-box"
 box="$HOME/.local/share/agent-box/home"
 dir="$(pwd -P)"
 
-# Refuse to share $HOME itself or any parent of it.
+# The sandbox can access everything in the current directory.
+# In $HOME or one of its parents, that would include all your personal files.
 home="$(cd "$HOME" && pwd -P)"
 if [[ "$home/" == "${dir%/}/"* ]]; then
   echo "agent-box.sh: cd into a project directory first" >&2
@@ -27,30 +29,39 @@ fi
 
 mkdir -p "$box"
 
-# The command to run in the container; without arguments, a shell.
 cmd=("$@")
 if [ $# -eq 0 ]; then
   cmd=(bash)
 fi
 
-# Package lists: the common one, plus the project's own if it exists.
+# Every project gets the packages in ~/.config/agent-box/base.scm.
+# A project can also have its own package list, which agent-box-manifest.sh creates.
+# agent-box-manifest-path.sh prints the path of that list.
 manifests=(-m "$conf/base.scm")
 extra="$(agent-box-manifest-path.sh)"
 if [ -f "$extra" ]; then
   manifests+=(-m "$extra")
 fi
 
-# The command to be run when starting the container
-# - Set HOME and PATH environemnt variables
-# - Set up npm for `npm install --global PACKAGE`
-# - Run the command given as arguments (will basically be `sh $cmd`)
-# (single quotes to only expand the variables when the command is run)
+# This command runs in the sandbox:
+# - It sets HOME and adds ~/.local/bin to PATH.
+# - It sets up npm so that `npm install --global PACKAGE` works.
+#   By default, npm would write to the Guix store, which is read-only.
+#   We therefore use a directory in the sandbox home instead.
+# - It runs the command that it gets as arguments.
+#
+# The single quotes are needed so that the variables are expanded only in the sandbox.
 run_cmd='export HOME=/home/agent; export PATH="$HOME/.local/bin:$PATH"; mkdir -p "$HOME/.local/npm-global"; export npm_config_prefix="$HOME/.local/npm-global"; export PATH="$npm_config_prefix/bin:$PATH"; exec "$@"'
 
-# -C container, -N network, -F normal /lib, /bin... for prebuilt binaries
-# The sandbox home is mounted at /home/agent and not at $HOME, because the
-# project is usually inside $HOME and the one mount could hide the other.
-# The second "sh" is only a placeholder: it becomes $0 of run_cmd.
+# We call `guix shell` with the following options:
+# - `-C` runs the command in a container.
+# - `-N` gives the container access to the network.
+# - `-F` provides the usual directories such as /lib and /bin, which prebuilt programs need.
+# - `--share` mounts the sandbox home at /home/agent and not at $HOME.
+#   The project is usually inside $HOME, so one mount could hide the other.
+# - `--preserve` keeps the variables that tell programs what the terminal supports.
+#
+# The second "sh" is only a placeholder because `sh -c` uses this argument as $0.
 exec guix shell -C -N -F \
   --share="$box=/home/agent" \
   --preserve='^(TERM|COLORTERM)$' \

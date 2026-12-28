@@ -1,15 +1,20 @@
 #!/usr/bin/env bash
-# agent-box-update.sh
+# Send the branches of the current repository to its agent clone.
+# The agent clone is the one that agent-box-clone.sh created from this repository.
+# Run this script on the host, inside the original repository and not inside the clone.
 #
-# Send the branches of the repository to the agent's clone:
+# The branches get these names in the clone:
 #
 #   <remote>/<branch>    -> <remote>/<branch>
-#     - all remotes except "agent"
+#     - all remotes except "agent", which is the clone itself
 #   local <branch>       -> local-origin/<branch>
 #
-# Remote branches that no longer exist in the repository are removed from the clone.
-# The clone's own branches and files don't change.
-# Run it on the host, inside the repository
+# Remote branches that no longer exist in the original repository are removed from the clone.
+# The clone's own branches and files do not change.
+#
+# This script runs git in the clone only inside the sandbox.
+# The agent can change the git config of the clone, which can make git run any program.
+# Running git in the clone on the host would therefore not be safe.
 set -eu -o pipefail
 
 fail() {
@@ -33,8 +38,8 @@ if [ ! -d "$clone" ]; then
   fail "the clone does not exist: $clone"
 fi
 
-# The command run inside the sandbox.
-# Take the `git bundle` info send from the host on stdin to update the agent clone.
+# The following command runs inside the sandbox.
+# It reads a git bundle from stdin to update the agent clone.
 fetch_cmd='
   bundle="$(mktemp)"
   cat > "$bundle"
@@ -43,9 +48,9 @@ fetch_cmd='
     "+refs/heads/*:refs/remotes/local-origin/*"
 '
 
-# exclude
-# - HEAD (it is just local a pointer)
-# - branches from the agent remote (they belong to the agent clone)
+# The bundle leaves out:
+# - the branches of the remote "agent", because they come from the clone.
+# - the HEAD of each remote, because it only points to another branch.
 git bundle create --quiet - \
   --branches --exclude="agent/*" --exclude="*/HEAD" --remotes |
   (cd "$clone" && agent-box.sh sh -e -c "$fetch_cmd")

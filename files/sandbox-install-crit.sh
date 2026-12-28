@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# sandbox-install-crit.sh
-#
-# Run inside the sandbox. Installs what is missing:
-# - Crit: https://github.com/tomasz-tomczyk/crit
-# - Crit plugin for Claude Code (skipped if Claude Code is not installed)
+# Install Crit, a tool to review code, and its plugin for Claude Code.
+# Run this script inside the sandbox.
+# It skips what is already installed.
+# It also skips the plugin if Claude Code is not installed.
+# See https://github.com/tomasz-tomczyk/crit for more about Crit.
 set -eu
 
 fail() {
@@ -34,10 +34,12 @@ else
   echo "Installed Crit."
 fi
 
-# - no_open: don't try to open a browser, there is none in the sandbox
-# - no_update_check: don't look for a new version at every start
-# - share_targets: websites that a review can be uploaded to. The empty list
-#   turns sharing off. Without this setting, Crit offers its public site crit.md.
+# The settings below have these effects:
+# - "no_open" stops Crit from opening a browser because the sandbox has none.
+# - "no_update_check" stops Crit from looking for a new version at every start.
+# - "share_targets" lists the websites that a review can be uploaded to.
+#   The empty list turns sharing off.
+#   Without this setting, Crit offers its public site crit.md.
 config="$HOME/.crit.config.json"
 if [ ! -e "$config" ]; then
   cat > "$config" <<'EOF'

@@ -4,29 +4,29 @@
 
 (define (agent-box-file name)
   "Return the file NAME from ~/.config/agent-box, to be copied into the sandbox."
-  ;; We need to "resolve" the path first because this manifest file (~/.config/agent-box/base.scm) is a symlink to the guix store.
-  ;; (It was put into ~/.config/agent-box by guix home.)
-  ;; The files in the "~/.config/agent-box" directory are not in the same directory in the store (after resolving the symlink).
-  ;; So simply doing `(local-file NAME)` would not work.
+  ;; Guix Home installs each file in ~/.config/agent-box as a symlink to the store.
+  ;; In the store, the files are not in the same directory as this manifest.
+  ;; A path relative to this manifest would therefore not work.
+  ;; We use the absolute path instead and resolve the symlink.
   (local-file (canonicalize-path
                (string-append (getenv "HOME") "/.config/agent-box/" name))
               name))
 
 ;; NOTE-FHS:
-;; The files below require `guix shell` to run with -F (--emulate-fhs).
-;; `agent-box.sh` uses this option.
-;; It creates directories such as /bin, /etc and /usr in the sandbox.
+;; The files below require `guix shell` to run with -F (--emulate-fhs), as `agent-box.sh` does.
+;; This option creates directories such as /bin, /etc and /usr in the sandbox.
 ;; It fills them from the profile, which contains everything in this manifest.
-;; Without it:
+;; Without this option:
 ;; - the scripts do not start because /usr/bin/env is missing.
-;; - Claude ignores its instructions because it does not find /etc/claude-code/CLAUDE.md (generated below)
+;; - Claude Code does not find its instructions in /etc/claude-code/CLAUDE.md (generated below).
 
 (define scripts
   (list (agent-box-file "sandbox-install-claude.sh")
         (agent-box-file "sandbox-install-crit.sh")))
 
-;; The scripts have to be in "bin" because only that directory is in the PATH.
-;; They are made executable here because `local-file` does not keep permissions.
+;; The scripts:
+;; - must be in "bin" because only that directory is in PATH.
+;; - are made executable here because `local-file` does not keep permissions by default.
 ;; Also see NOTE-FHS.
 (define sandbox-scripts
   (manifest-entry
@@ -43,7 +43,7 @@
                          (chmod target #o555)))
                    scripts))))))
 
-;; Claude Code follows these instructions in every project.
+;; These files are merged into /etc/claude-code/CLAUDE.md below.
 (define instructions
   (list (agent-box-file "writing-style.md")))
 
