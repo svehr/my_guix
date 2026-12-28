@@ -23,19 +23,45 @@
 (define (path-to-files string)
   (string-append (getenv "HOME") "/my_guix/files/" string))
 
+(define (agent-box-file name)
+  (local-file (path-to-files name)
+              (string-append "agent-box-container-" name)
+              #:recursive? #t))
+
+;; agent-box.sh mounts this directory at /etc/claude-code in the sandbox.
+;; Claude Code reads these files there in every project:
+;; - CLAUDE.md contains the instructions.
+;;   We merge the individual files into it for these reasons:
+;;   - Claude Code reads no other files there, except for those in /etc/claude-code/.claude/rules.
+;;     This exception is not documented, so we do not rely on it.
+;;   - Files that are imported with "@FILE" would need an approval in every project.
+;; - managed-settings.json contains the settings.
+;;   They override all other settings, such as those in ~/.claude/settings.json.
+(define agent-box-claude-config
+  (computed-file "agent-box-claude-config"
+    #~(begin
+        (use-modules (ice-9 binary-ports))
+        (mkdir #$output)
+        (copy-file #$(agent-box-file "claude-settings.json")
+                   (string-append #$output "/managed-settings.json"))
+        (call-with-output-file (string-append #$output "/CLAUDE.md")
+          (lambda (out)
+            (for-each (lambda (file)
+                        (put-bytevector
+                         out (call-with-input-file file get-bytevector-all))
+                        (newline out))
+                      (list #$@(map agent-box-file
+                                    '("sandbox.md"
+                                      "writing-style.md"
+                                      "commit-review.md")))))))))
+
 ;; agent-box-base.scm copies these files into the sandbox.
 (define agent-box-sandbox-files
   (map (lambda (name)
          (list (string-append ".config/agent-box/" name)
-               (local-file (path-to-files name)
-                           (string-append "agent-box-container-" name)
-                           #:recursive? #t)))
+               (agent-box-file name)))
        '("sandbox-install-claude.sh"
-         "sandbox-install-crit.sh"
-         "claude-settings.json"
-         "sandbox.md"
-         "writing-style.md"
-         "commit-review.md")))
+         "sandbox-install-crit.sh")))
 
 ;; `guix shell` caches the sandbox and rebuilds it only if a manifest changes.
 ;; A change to one of the files above does not change the text of agent-box-base.scm.
@@ -232,6 +258,7 @@
                              "agent-box-git.sh" #:recursive? #t))
                (".config/agent-box/base.scm" ,agent-box-base)
                ,@agent-box-sandbox-files
+               (".config/agent-box/claude-config" ,agent-box-claude-config)
                ;; zk files
                (".local/bin/wget1.sh"
                 ,(local-file (path-to-zk-store "2021-01-07_13.46.33.585_UTC--mirs@wrucon.org/wget1.sh")
