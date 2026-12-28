@@ -18,7 +18,7 @@
 ;; It fills them from the profile, which contains everything in this manifest.
 ;; Without this option:
 ;; - the scripts do not start because /usr/bin/env is missing.
-;; - Claude Code does not find its instructions in /etc/claude-code/CLAUDE.md (generated below).
+;; - Claude Code does not find its instructions and settings in /etc/claude-code (generated below).
 
 (define scripts
   (list (agent-box-file "sandbox-install-claude.sh")
@@ -49,22 +49,28 @@
         (agent-box-file "writing-style.md")
         (agent-box-file "commit-review.md")))
 
-;; Claude Code reads /etc/claude-code/CLAUDE.md in every project.
-;; It does not read other files in that directory by default.
-;; We therefore merge the individual files into CLAUDE.md.
-;; If we imported them with "@FILE", Claude would ask for approval in every project.
+;; Claude Code reads these files from /etc/claude-code in every project:
+;; - CLAUDE.md contains the instructions.
+;;   Claude Code does not read other instruction files in that directory by default.
+;;   We therefore merge the individual files into CLAUDE.md.
+;;   If we imported them with "@FILE", Claude would ask for approval in every project.
+;; - managed-settings.json contains the settings.
+;;   They override all other settings, such as those in ~/.claude/settings.json.
 ;; Also see NOTE-FHS.
-(define claude-instructions
+(define claude-config
   (manifest-entry
-    (name "agent-box-claude-instructions")
+    (name "agent-box-claude-config")
     (version "0")
     (item
-     (computed-file "agent-box-claude-instructions"
+     (computed-file "agent-box-claude-config"
        #~(begin
            (use-modules (ice-9 binary-ports))
            (mkdir #$output)
            (mkdir (string-append #$output "/etc"))
            (mkdir (string-append #$output "/etc/claude-code"))
+           (copy-file
+            #$(agent-box-file "claude-settings.json")
+            (string-append #$output "/etc/claude-code/managed-settings.json"))
            (call-with-output-file
                (string-append #$output "/etc/claude-code/CLAUDE.md")
              (lambda (out)
@@ -76,7 +82,7 @@
 
 (concatenate-manifests
  (list
-  (manifest (list sandbox-scripts claude-instructions))
+  (manifest (list sandbox-scripts claude-config))
   (specifications->manifest
    '("bash" "coreutils" "findutils" "diffutils" "grep" "sed" "gawk"
      "which" "less" "ncurses" "procps" "tar" "gzip" "patch" "make"

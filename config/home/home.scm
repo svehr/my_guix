@@ -202,6 +202,9 @@
                (".config/agent-box/sandbox-install-crit.sh"
                 ,(local-file (path-to-files "sandbox-install-crit.sh")
                              "sandbox-install-crit.sh" #:recursive? #t))
+               (".config/agent-box/claude-settings.json"
+                ,(local-file (path-to-files "claude-settings.json")
+                             "sandbox-claude-settings.json" #:recursive? #t))
                (".config/agent-box/sandbox.md"
                 ,(local-file (path-to-files "sandbox.md")
                              "sandbox-sandbox.md" #:recursive? #t))
