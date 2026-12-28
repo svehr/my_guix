@@ -58,7 +58,16 @@ claude_config="$(readlink -f "$conf/claude-config")"
 # - It runs the command that it gets as arguments.
 #
 # The single quotes are needed so that the variables are expanded only in the sandbox.
-run_cmd='export HOME=/home/agent; export PATH="$HOME/.local/bin:$PATH"; mkdir -p "$HOME/.local/npm-global"; export npm_config_prefix="$HOME/.local/npm-global"; export PATH="$npm_config_prefix/bin:$PATH"; exec "$@"'
+run_cmd='
+  export HOME=/home/agent
+  export PATH="$HOME/.local/bin:$PATH"
+
+  mkdir -p "$HOME/.local/npm-global"
+  export npm_config_prefix="$HOME/.local/npm-global"
+  export PATH="$npm_config_prefix/bin:$PATH"
+
+  exec "$@"
+'
 
 # We call `guix shell` with the following options:
 # - `-C` runs the command in a container.
