@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Run git, but refuse to do so inside the "agents directory".
-# The agent can change the git config and hooks of its clones, and git
-# would run the programs named there on the host.
+# Run git, but refuse to do so inside ~/agents.
+# The agent can change the git config and the hooks of its clones.
+# Git would run the programs named there on the host, outside of the sandbox.
 #
-# This checks only the current directory.
-# It does not look at options such as "git -C DIR".
+# This script checks only the current directory.
+# It does not check options such as "git -C DIR".
 set -eu
 
 agents="$(realpath -m -- "$HOME/agents")"

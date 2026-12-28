@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
-# sandbox-install-claude.sh
-#
-# Run inside the sandbox. Installs if missing:
-# - Claude Code: https://code.claude.com/docs/en/setup
+# Install Claude Code if it is missing.
+# Run this script inside the sandbox.
+# See https://code.claude.com/docs/en/setup for the installer used here.
 set -eu
 
 fail() {
@@ -19,7 +18,7 @@ if command -v claude > /dev/null; then
   exit 0
 fi
 
-# Download the installer completely before running it.
+# If we piped the download into bash, a lost connection could run half of the installer.
 tmp="$(mktemp -d)"
 curl -fsSL -o "$tmp/install.sh" https://claude.ai/install.sh
 bash "$tmp/install.sh"

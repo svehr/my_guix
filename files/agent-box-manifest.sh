@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Create the package list that agent-box.sh uses for the current directory.
-# Run it on the host, in the project directory:
+# Run this script on the host, in the project directory:
 #
 #   agent-box-manifest.sh python node gcc:lib
 set -eu
@@ -15,8 +15,9 @@ if [ $# -eq 0 ]; then
   exit 1
 fi
 
-# Only accept plain package names (also name@version and name:output),
-# because they are written into a Scheme file that Guix evaluates.
+# The names are written into a Scheme file that Guix evaluates.
+# We therefore accept only characters that cannot end the string and add code.
+# The forms name@version and name:output are allowed.
 for package in "$@"; do
   if [[ ! "$package" =~ ^[A-Za-z0-9][A-Za-z0-9@:._+-]*$ ]]; then
     echo "agent-box-manifest.sh: not a package name: $package" >&2
