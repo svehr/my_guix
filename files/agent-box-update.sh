@@ -12,10 +12,11 @@
 # Remote branches that no longer exist in the original repository are removed from the clone.
 # The clone's own branches and files do not change.
 #
+# We send only the commits that the clone does not have yet (by using `git push`).
 # This script runs git in the clone only inside the sandbox.
 # The agent can change the git config of the clone, which can make git run any program.
 # Running git in the clone on the host would therefore not be safe.
-set -eu -o pipefail
+set -eu
 
 fail() {
   echo "agent-box-update.sh: $1" >&2
@@ -38,21 +39,31 @@ if [ ! -d "$clone" ]; then
   fail "the clone does not exist: $clone"
 fi
 
-# The following command runs inside the sandbox.
-# It reads a git bundle from stdin to update the agent clone.
-fetch_cmd='
-  bundle="$(mktemp)"
-  cat > "$bundle"
-  git fetch --prune "$bundle" \
-    "+refs/remotes/*:refs/remotes/*" \
-    "+refs/heads/*:refs/remotes/local-origin/*"
-'
+# The path in the sandbox does not contain any symlinks.
+clone="$(realpath -- "$clone")"
 
-# The bundle leaves out:
+# `git push` runs this command to receive the branches, and adds the path of the clone at the end.
+# The HEAD of local-origin is hidden via `receive.hideRefs` because `--prune` would delete it.
+receive_cmd="cd ${clone@Q} \
+  && agent-box.sh git -c receive.hideRefs=refs/remotes/local-origin/HEAD receive-pack"
+
+# We call `git push` with the following options:
+# - `-c push.negotiate=false` stops git from also starting `git upload-pack` in the clone.
+#   That program would run on the host and not in the sandbox.
+# - `--force` also updates branches that were amended or rebased.
+# - `--no-verify` skips the pre-push hook, which is meant for real remotes.
+# - `--no-follow-tags` sends only branches, even if the git config asks for tags.
+# - `--recurse-submodules=no` never pushes submodules, even if the git config asks for it.
+#
+# The refs that match a refspec with "^" are not pushed to the clone:
 # - the branches of the remote "agent", because they come from the clone.
 # - the HEAD of each remote, because it only points to another branch.
-git bundle create --quiet - \
-  --branches --exclude="agent/*" --exclude="*/HEAD" --remotes |
-  (cd "$clone" && agent-box.sh sh -e -c "$fetch_cmd")
+git -c push.negotiate=false push \
+  --prune --force --no-verify --no-follow-tags --recurse-submodules=no \
+  --receive-pack="$receive_cmd" "$clone" \
+  "refs/remotes/*:refs/remotes/*" \
+  "refs/heads/*:refs/remotes/local-origin/*" \
+  "^refs/remotes/agent/*" \
+  "^refs/remotes/*/HEAD"
 
 echo "Updated the remote branches and local-origin/* in $clone"
