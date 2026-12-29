@@ -1,8 +1,7 @@
 # Writing style
 
 These rules apply to commit messages, PR descriptions, code comments and docs.
-If a project has its own rules for these, follow the project's rules where
-they differ.
+If a project has its own rules for these, follow the project's rules where they differ.
 
 - Be concise by leaving out unimportant points, not by leaving out words.
   Use complete, grammatical sentences with normal articles and verbs.
@@ -22,10 +21,8 @@ they differ.
 - In rules and instructions, prefer one general rule over a list of cases.
   Use single cases only as examples.
 - Do not use arrows, symbols or strings of nouns in place of sentences.
-  Exception: if names or values map to each other, show the mapping with
-  arrows or a table instead of describing it in sentences.
-- If several points share the same beginning, write it once with a colon and
-  put the points in a list below it.
+  Exception: if names or values map to each other, show the mapping with arrows or a table instead of describing it in sentences.
+- If several points share the same beginning, write it once with a colon and put the points in a list below it.
 - Do not break a sentence across lines.
   A list after a colon does not count as breaking a sentence.
   Exception: break the lines of a commit message at 72 characters because `git log` does not reflow them.
@@ -33,17 +30,16 @@ they differ.
 
 ## Commit messages, PR descriptions and code comments
 
-Write for a developer who knows the project overall but is not an expert in
-the area being changed. Do not explain the project's basics. Do explain
-behavior or constraints that only someone working in this area would know.
+Write for a developer who knows the project overall but is not an expert in the area being changed.
+Do not explain the project's basics.
+Do explain behavior or constraints that only someone working in this area would know.
 
 Commit messages:
 
 - Subject: imperative mood, under 70 characters, says what changes.
-- Body: explain why the change is needed: the problem, its effect, and the
-  reason for this approach if another one would seem more obvious.
-- If the commit is not small, also summarize what changes in behavior or
-  structure. Do not go file by file.
+- Body: explain why the change is needed: the problem, its effect, and the reason for this approach if another one would seem more obvious.
+- If the commit is not small, also summarize what changes in behavior or structure.
+  Do not go file by file.
 - Leave out how the code works unless the diff would be hard to follow.
 - Skip the body if the subject already makes the reason clear.
 
@@ -56,14 +52,13 @@ PR descriptions:
 Code comments:
 
 - Explain why the code is the way it is, not what the next line does.
-- Describe the current code. Do not refer to earlier versions or to the
-  conversation that led to the change.
+- Describe the current code.
+  Do not refer to earlier versions or to the conversation that led to the change.
 - Put one thought on each line.
-  If a sentence exceeds the project's line length limit, shorten it or split
-  it into two sentences. Break it only if neither works.
-- If a comment makes several separate points, use a list with one item for
-  each point. Keep all sentences about the same point in the same item, for
-  example a step and the reason for it.
+  If a sentence exceeds the project's line length limit, shorten it or split it into two sentences.
+  Break it only if neither works.
+- If a comment makes several separate points, use a list with one item for each point.
+  Keep all sentences about the same point in the same item, for example a step and the reason for it.
 
 ## Documentation
 
@@ -94,9 +89,9 @@ share a single refresh.
 
 ## Example abbreviation
 
-This example is from a job scheduler, whose readers may not know "LRI". The
-readers of an app that manages leases may know it well. It would then need no
-explanation.
+This example is from a job scheduler, whose readers may not know "LRI".
+The readers of an app that manages leases may know it well.
+It would then need no explanation.
 
 Bad, because the abbreviation is not explained:
 
@@ -113,14 +108,15 @@ If the lease renewal interval (LRI) is too long, workers lose their jobs.
 Good:
 
 ```text
-The lease renewal interval (LRI) is 10 seconds. If the LRI is too long,
-workers lose their jobs. If the LRI is too short, the server receives too
-many requests.
+The lease renewal interval (LRI) is 10 seconds.
+If the LRI is too long, workers lose their jobs.
+If the LRI is too short, the server receives too many requests.
 ```
 
 ## Example rule
 
-Bad, because the list is not complete. For example, it is not clear whether the rule applies to variables:
+Bad, because the list is not complete.
+For example, it is not clear whether the rule applies to variables:
 
 ```text
 Use the exact name of a file, function or setting.
