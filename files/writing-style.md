@@ -26,6 +26,9 @@ they differ.
   arrows or a table instead of describing it in sentences.
 - If several points share the same beginning, write it once with a colon and
   put the points in a list below it.
+- Do not break a sentence across lines.
+  A list after a colon does not count as breaking a sentence.
+  Exception: break the lines of a commit message at 72 characters because `git log` does not reflow them.
 - Do not copy the style of existing text that breaks these rules.
 
 ## Commit messages, PR descriptions and code comments
@@ -47,6 +50,7 @@ Commit messages:
 PR descriptions:
 
 - Follow the commit message rules, covering the PR as a whole.
+  Exception: do not break lines at 72 characters because GitHub shows these line breaks.
 - Mention anything reviewers should check carefully, and how it was tested.
 
 Code comments:
@@ -54,10 +58,9 @@ Code comments:
 - Explain why the code is the way it is, not what the next line does.
 - Describe the current code. Do not refer to earlier versions or to the
   conversation that led to the change.
-- Put one thought on each line, and do not break a sentence across lines.
+- Put one thought on each line.
   If a sentence exceeds the project's line length limit, shorten it or split
   it into two sentences. Break it only if neither works.
-  A list after a colon does not count as breaking a sentence.
 - If a comment makes several separate points, use a list with one item for
   each point. Keep all sentences about the same point in the same item, for
   example a step and the reason for it.
