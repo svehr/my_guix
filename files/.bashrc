@@ -25,3 +25,9 @@ fi
 # alias ip='ip -color=auto'
 
 export HELIX_RUNTIME="${HOME}/zk/store/2026-09-30_19.56.55.053_UTC--slim@sliook.org/helix/runtime"
+
+# Change between a repository and its agent clone.
+agent-box-cd() {
+    local dir
+    dir="$(agent-box-other-path.sh)" && cd -- "$dir"
+}

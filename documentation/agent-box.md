@@ -11,6 +11,13 @@
   - Clone a project to the `~/agents` directory
   - Add remote `agent` pointing to the clone in the `~/agents` directory
   - In the clone the local remote is called `local-origin`
+- `agent-box-other-path.sh`
+  - Print the path of the agent clone, or of the original repository if you are in the clone
+  - Use the function `agent-box-cd` from `.bashrc` to change to that directory
+- `agent-box-fetch.sh`
+  - Fetch the agent's commits and create or fast-forward the local branch of the same name
+  - Use the branch with the most recent commit, or select one in `dmenu` with `-i`
+  - Replace a local branch that has diverged with `-f`
 - `agent-box-update.sh`
   - Update the agent clone
 - `agent-box-reviews.sh`
@@ -52,6 +59,28 @@
 
 ### How-To
 
+#### Overview of the whole workflow
+
+The sections below explain the individual steps.
+`agent-box-cd` changes from the original repository to the clone, and from the clone back to the original repository.
+If you move the original repository, run `agent-box-cd` there once so that it finds the way back from the clone.
+
+```sh
+# In the original repository: create the clone, which is only needed once
+cd PATH/TO/SOME/PROJECT
+agent-box-clone.sh
+
+# In the clone: let the agent work and commit
+agent-box-cd
+agent-box.sh claude
+
+# In the original repository: get the commits, push them and update the clone
+agent-box-cd
+agent-box-fetch.sh
+git push REMOTE BRANCH
+agent-box-update.sh
+```
+
 #### Clone & sandbox a git repository
 
 The following tools need to be installed from within the sandbox
@@ -90,13 +119,21 @@ Run this on the host, or press `s-r` in StumpWM.
 agent-box-reviews.sh
 ```
 
-#### Fetch changes from the clone
+#### Fetch and push the agent's changes
+
+Run this on the host.
+
 ```sh
 cd PATH/TO/SOME/PROJECT
-git fetch agent BRANCH
+# Fetch the branch with the most recent commit, or select one with `-i`
+agent-box-fetch.sh
+git push REMOTE BRANCH
 ```
 
 #### Update the clone
+
+Run this on the host, for example after you have pushed or fetched other changes.
+
 ```sh
 cd PATH/TO/SOME/PROJECT
 agent-box-update.sh

@@ -12,6 +12,10 @@ fail() {
   exit 1
 }
 
+if ! command -v agent-box-other-path.sh > /dev/null; then
+  fail "agent-box-other-path.sh not found in PATH"
+fi
+
 agents="$HOME/agents"
 mkdir -p "$agents"
 
@@ -66,5 +70,8 @@ if [ -z "$remote" ]; then
   git remote add agent "$target"
 fi
 
+# This saves the path of this repository, so that `agent-box-cd` works in the clone.
+agent-box-other-path.sh > /dev/null
+
 echo "Created $target"
-echo "Get the agent's commits with: git fetch agent"
+echo "Get the agent's commits with: agent-box-fetch.sh"

@@ -250,6 +250,12 @@
                (".local/bin/agent-box-update.sh"
                 ,(local-file (path-to-files "agent-box-update.sh")
                              "agent-box-update.sh" #:recursive? #t))
+               (".local/bin/agent-box-fetch.sh"
+                ,(local-file (path-to-files "agent-box-fetch.sh")
+                             "agent-box-fetch.sh" #:recursive? #t))
+               (".local/bin/agent-box-other-path.sh"
+                ,(local-file (path-to-files "agent-box-other-path.sh")
+                             "agent-box-other-path.sh" #:recursive? #t))
                (".local/bin/agent-box-reviews.sh"
                 ,(local-file (path-to-files "agent-box-reviews.sh")
                              "agent-box-reviews.sh" #:recursive? #t))
