@@ -15,6 +15,8 @@ If a project has its own rules for these, follow the project's rules where they 
   - You explain it the first time and use it several times after that.
 - Say which thing you mean and use its exact name if it has one, for example `$clone` instead of "this directory".
   Do not use a nickname from the current session.
+- Do not use different words for the same thing if a reader could think that you mean different things.
+  For example, do not call the same directory "clone" first and "copy" later.
 - Be technically precise and not vague:
   - Use a technical term only for what it means in the documentation of the tool.
   - Name both the thing that acts and the thing that it acts on.
