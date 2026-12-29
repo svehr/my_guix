@@ -19,6 +19,8 @@ they differ.
     If you do not know one of them, find it out or say that you do not know it. Do not guess.
   - If you have to choose between precise and simple, be precise.
 - If a fact has a cause that the reader cannot see nearby, name the cause too.
+- In rules and instructions, prefer one general rule over a list of cases.
+  Use single cases only as examples.
 - Do not use arrows, symbols or strings of nouns in place of sentences.
   Exception: if names or values map to each other, show the mapping with
   arrows or a table instead of describing it in sentences.
@@ -111,6 +113,20 @@ Good:
 The lease renewal interval (LRI) is 10 seconds. If the LRI is too long,
 workers lose their jobs. If the LRI is too short, the server receives too
 many requests.
+```
+
+## Example rule
+
+Bad, because the list is not complete. For example, it is not clear whether the rule applies to variables:
+
+```text
+Use the exact name of a file, function or setting.
+```
+
+Good, because the rule applies to everything that has a name:
+
+```text
+If a thing has a name, use its exact name, for example the name of a file.
 ```
 
 ## Example code comment
