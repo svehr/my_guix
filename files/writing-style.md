@@ -5,6 +5,9 @@ If a project has its own rules for these, follow the project's rules where they 
 
 - Be concise by leaving out unimportant points, not by leaving out words.
   Use complete, grammatical sentences with normal articles and verbs.
+  Exception: list items can be shorter if they are still easy to understand.
+- If each item of a list is about a different thing, start it with the name of the thing and a colon.
+  Readers can then find an item quickly.
 - Use common words. Do not invent terms.
 - Use an abbreviation only in one of these cases:
   - It is common, such as "sth.".
@@ -111,6 +114,26 @@ Good:
 The lease renewal interval (LRI) is 10 seconds.
 If the LRI is too long, workers lose their jobs.
 You can change the LRI in the settings of the scheduler.
+```
+
+## Example list item
+
+Bad, because the reader has to read the sentence to find out which script it is about:
+
+```text
+- Let `agent-box-manifest.sh` add packages to an existing package list.
+```
+
+Bad, because it is too short to understand what should change:
+
+```text
+- `agent-box-manifest.sh`: existing list
+```
+
+Good:
+
+```text
+- `agent-box-manifest.sh`: Allow adding packages to an existing package list.
 ```
 
 ## Example rule

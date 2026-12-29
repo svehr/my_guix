@@ -145,9 +145,9 @@ agent-box-update.sh
 
 ### Roadmap
 
-- Let `agent-box-manifest.sh` add packages to an existing package list.
+- `agent-box-manifest.sh`: Allow adding packages to an existing package list.
   At the moment, the script only creates a new list and stops if the project already has one.
-- Add a rule to `writing-style.md` against referring to something that the reader does not know yet.
+- `writing-style.md`: Add a rule against referring to something that the reader does not know yet.
   For example, Claude wrote "the reason for the order" although the text had not mentioned any order.
   It should have written "why the file is opened first".
   The rule still needs a good wording.
