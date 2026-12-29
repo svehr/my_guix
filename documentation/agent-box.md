@@ -18,6 +18,10 @@
   - Fetch the agent's commits and create or fast-forward the local branch of the same name
   - Use the branch with the most recent commit, or select one in `dmenu` with `-i`
   - Replace a local branch that has diverged with `-f`
+  - Use this instead of `git fetch agent`, which runs `git upload-pack` in the clone on the host
+    - The agent can change the git config of the clone
+    - `git upload-pack` tries to ignore dangerous settings, but the documentation of git says that some risk remains
+    - The script runs `git upload-pack` inside the sandbox instead
 - `agent-box-update.sh`
   - Update the agent clone
 - `agent-box-reviews.sh`
