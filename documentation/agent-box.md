@@ -142,3 +142,13 @@ Run this on the host, for example after you have pushed or fetched other changes
 cd PATH/TO/SOME/PROJECT
 agent-box-update.sh
 ```
+
+### Roadmap
+
+- Let `agent-box-manifest.sh` add packages to an existing package list.
+  At the moment, the script only creates a new list and stops if the project already has one.
+- Add a rule to `writing-style.md` against referring to something that the reader does not know yet.
+  For example, Claude wrote "the reason for the order" although the text had not mentioned any order.
+  It should have written "why the file is opened first".
+  The rule still needs a good wording.
+  "Do not refer to something that the text has not mentioned yet" does not work at the start of a file.

@@ -1,6 +1,6 @@
 # Writing style
 
-These rules apply to commit messages, PR descriptions, code comments and docs.
+These rules apply to all text that you write for a project, for example commit messages and documentation.
 If a project has its own rules for these, follow the project's rules where they differ.
 
 - Be concise by leaving out unimportant points, not by leaving out words.
@@ -70,7 +70,7 @@ Write for a developer who is new to the project.
 
 ## Example commit message
 
-Bad:
+Bad, because it uses fragments and an arrow instead of sentences and does not explain the problem:
 
 ```text
 fix: retry-gate race, stale tok → 401 loop, now single-flight
@@ -110,7 +110,7 @@ Good:
 ```text
 The lease renewal interval (LRI) is 10 seconds.
 If the LRI is too long, workers lose their jobs.
-If the LRI is too short, the server receives too many requests.
+You can change the LRI in the settings of the scheduler.
 ```
 
 ## Example rule
@@ -130,7 +130,7 @@ If a thing has a name, use its exact name, for example the name of a file.
 
 ## Example code comment
 
-Bad:
+Bad, because it breaks sentences across lines:
 
 ```text
 // The server accepts a refresh token only once, so all
@@ -179,7 +179,7 @@ Good:
 
 ## Example code comment with several points
 
-Bad:
+Bad, because it repeats the beginning of the sentence instead of using a list:
 
 ```text
 // Without the lock, two workers can process the same job.
@@ -194,9 +194,9 @@ Good:
 // - the job counter can be wrong.
 ```
 
-## Example code comment with a reason for one point
+## Example code comment with an explanation for one list item
 
-Bad:
+Bad, because the last two lines explain why the file is opened first, but they are separate from that step:
 
 ```text
 // This function opens the log file and starts the workers.
@@ -204,7 +204,7 @@ Bad:
 // The file must therefore be opened first.
 ```
 
-Good:
+Good, because the explanation is part of the item that it explains:
 
 ```text
 // This function:
@@ -215,7 +215,7 @@ Good:
 
 ## Example code comment with a mapping
 
-Bad:
+Bad, because it describes a mapping in a sentence:
 
 ```text
 // Files in "src" are copied to "lib", and files in "assets" are copied to

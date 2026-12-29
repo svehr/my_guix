@@ -8,4 +8,5 @@ The project is a clone of my repository on the host.
 - Do not fetch from `local-origin` because it is not reachable.
   I run `agent-box-update.sh` on the host to update the remote branches, such as `local-origin/master`.
   If they look outdated, ask me to run it.
-- If a program is missing, ask me to add its package on the host with `agent-box-manifest.sh`.
+- If a program is missing, ask me to add its package to the package list of this project.
+  On the host, `agent-box-manifest.sh` creates this list and `agent-box-manifest-path.sh` prints its path.
