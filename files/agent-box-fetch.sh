@@ -58,6 +58,11 @@ fi
 # The path in the sandbox does not contain any symlinks.
 clone="$(realpath -- "$clone")"
 
+# The sandbox is started in directory `$clone` and can thus access everything in that directory.
+if [[ "$clone" != "$agents/"* ]]; then
+  fail "the clone is not inside $agents: $clone"
+fi
+
 # `git fetch` runs this command to send the commits, and adds the path of the clone at the end.
 upload_cmd="cd ${clone@Q} \
   && agent-box.sh git upload-pack"

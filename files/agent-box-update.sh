@@ -42,6 +42,11 @@ fi
 # The path in the sandbox does not contain any symlinks.
 clone="$(realpath -- "$clone")"
 
+# The sandbox is started in directory `$clone` and can thus access everything in that directory.
+if [[ "$clone" != "$agents/"* ]]; then
+  fail "the clone is not inside $agents: $clone"
+fi
+
 # `git push` runs this command to receive the branches, and adds the path of the clone at the end.
 # The HEAD of local-origin is hidden via `receive.hideRefs` because `--prune` would delete it.
 receive_cmd="cd ${clone@Q} \
