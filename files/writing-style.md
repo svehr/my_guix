@@ -11,8 +11,14 @@ they differ.
   - It is common, such as "sth.".
   - The readers know it well, for example because the project is about it.
   - You explain it the first time and use it several times after that.
-- Name things exactly: the real file, function or setting, not a nickname
-  from the current session.
+- Say which thing you mean and use its exact name if it has one, for example `$clone` instead of "this directory".
+  Do not use a nickname from the current session.
+- Be technically precise and not vague:
+  - Use a technical term only for what it means in the documentation of the tool.
+  - Name both the thing that acts and the thing that it acts on.
+    If you do not know one of them, find it out or say that you do not know it. Do not guess.
+  - If you have to choose between precise and simple, be precise.
+- If a fact has a cause that the reader cannot see nearby, name the cause too.
 - Do not use arrows, symbols or strings of nouns in place of sentences.
   Exception: if names or values map to each other, show the mapping with
   arrows or a table instead of describing it in sentences.
@@ -122,6 +128,38 @@ Good:
 ```text
 // The server accepts a refresh token only once.
 // All requests must therefore share a single refresh.
+```
+
+## Example code comment that is technically precise and not vague
+
+Bad, because it is correct but vague. It names neither the directory nor the cause of the access:
+
+```text
+// The sandbox can access everything in this directory.
+```
+
+Good, because it names the directory and the cause, which is that the sandbox is started there:
+
+```text
+// The sandbox is started in directory `$clone` and can thus access everything in that directory.
+```
+
+## Example code comment that uses a technical term correctly
+
+This example is about `git push`.
+Git pushes refs, such as branches.
+A refspec only selects which refs are pushed.
+
+Bad, because it is simple but wrong. Refspecs are never pushed, so they cannot be left out:
+
+```text
+// The refspecs that start with "^" are left out.
+```
+
+Good:
+
+```text
+// The refs that match a refspec with "^" are not pushed to the clone.
 ```
 
 ## Example code comment with several points
