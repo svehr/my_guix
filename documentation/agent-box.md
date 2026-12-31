@@ -54,6 +54,10 @@
 - `sandbox.md`
    - Tell Claude that it runs in a sandbox, that it must never push, and how changes get in and out
    - Put into `/etc/claude-code/CLAUDE.md` (in the sandbox)
+- `communication.md`
+   - Tell Claude how to reply to you, and which of your habits to remind you of
+   - The settings of claude.ai contain the same text, so change it in both places
+   - Put into `/etc/claude-code/CLAUDE.md` (in the sandbox)
 - `writing-style.md`
    - Give Claude some instructions on how to write documentation, comments and commit / PR messages
    - Put into `/etc/claude-code/CLAUDE.md` (in the sandbox)

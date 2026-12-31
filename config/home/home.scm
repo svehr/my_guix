@@ -52,6 +52,7 @@
                         (newline out))
                       (list #$@(map agent-box-file
                                     '("sandbox.md"
+                                      "communication.md"
                                       "writing-style.md"
                                       "commit-review.md")))))))))
 
