@@ -48,6 +48,7 @@ How to suggest changes:
 - Change or combine existing entries where possible, instead of adding new ones.
 - Start a suggestion with "Unsure:" if it is based on something that happened only once or if you do not know whether it would help.
 - If a change would make Claude less willing to disagree with the user, point that out.
+- If it is unclear whether a new rule changes Claude's answers and `claude-compare-rule.sh` is installed, suggest testing the rule with it. Suggest the questions too. Do not run the script before the user approves it because one question can be costly since we run it several times.
 - Show each change as a diff. Do not change or save anything before the user approves it.
 
 After the user approved changes:

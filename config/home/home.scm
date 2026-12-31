@@ -72,7 +72,8 @@
          (list (string-append ".config/agent-box/" name)
                (agent-box-file name)))
        '("sandbox-install-claude.sh"
-         "sandbox-install-crit.sh")))
+         "sandbox-install-crit.sh"
+         "claude-compare-rule.sh")))
 
 ;; `guix shell` caches the sandbox and rebuilds it only if a manifest changes.
 ;; A change to one of the files above does not change the text of agent-box-base.scm.

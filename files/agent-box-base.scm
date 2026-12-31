@@ -16,7 +16,8 @@
 
 (define scripts
   (list (agent-box-file "sandbox-install-claude.sh")
-        (agent-box-file "sandbox-install-crit.sh")))
+        (agent-box-file "sandbox-install-crit.sh")
+        (agent-box-file "claude-compare-rule.sh")))
 
 ;; The scripts:
 ;; - must be in "bin" because only that directory is in PATH.
