@@ -64,7 +64,7 @@
                                     '("sandbox.md"
                                       "communication.md"
                                       "writing-style.md"
-                                      "commit-review.md")))))))))
+                                      "commit-workflow.md")))))))))
 
 ;; agent-box-base.scm copies these files into the sandbox.
 (define agent-box-sandbox-files
