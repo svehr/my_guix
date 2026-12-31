@@ -12,3 +12,6 @@
 - If you have suggestions for several places in the code, for example because I asked you to review it, add them as comments in Crit.
   We can then discuss each one in its own thread.
   If no open Crit review shows the code that your suggestions are about, open one first.
+- Also use Crit, for example with a temporary Markdown file, if you have several:
+  - points that are not about code and need more than a short answer from me.
+  - files or longer texts that you wrote for me and that we do not commit.
