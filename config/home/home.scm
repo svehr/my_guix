@@ -32,11 +32,13 @@
 ;; Claude Code reads these files there in every project:
 ;; - CLAUDE.md contains the instructions.
 ;;   We merge the individual files into it for these reasons:
-;;   - Claude Code reads no other files there, except for those in /etc/claude-code/.claude/rules.
+;;   - Claude Code does not read other instruction files from /etc/claude-code except for /etc/claude-code/.claude/rules.
 ;;     This exception is not documented, so we do not rely on it.
 ;;   - Files that are imported with "@FILE" would need an approval in every project.
 ;; - managed-settings.json contains the settings.
 ;;   They override all other settings, such as those in ~/.claude/settings.json.
+;; - suggest-reflect.sh is a hook that managed-settings.json tells Claude Code to run.
+;; - .claude/skills/reflect/SKILL.md contains the skill `reflect`.
 (define agent-box-claude-config
   (computed-file "agent-box-claude-config"
     #~(begin
@@ -44,6 +46,14 @@
         (mkdir #$output)
         (copy-file #$(agent-box-file "claude-settings.json")
                    (string-append #$output "/managed-settings.json"))
+        ;; `copy-file` keeps the script executable.
+        (copy-file #$(agent-box-file "suggest-reflect.sh")
+                   (string-append #$output "/suggest-reflect.sh"))
+        (for-each (lambda (dir)
+                    (mkdir (string-append #$output dir)))
+                  '("/.claude" "/.claude/skills" "/.claude/skills/reflect"))
+        (copy-file #$(agent-box-file "skill-reflect.md")
+                   (string-append #$output "/.claude/skills/reflect/SKILL.md"))
         (call-with-output-file (string-append #$output "/CLAUDE.md")
           (lambda (out)
             (for-each (lambda (file)

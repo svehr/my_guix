@@ -50,6 +50,7 @@
 - `claude-settings.json`
    - Settings for Claude Code in all projects, which override all its other settings
    - Turn off the attribution to Claude in commit and PR messages
+   - Run `suggest-reflect.sh` for each prompt
    - Put into `/etc/claude-code/managed-settings.json` (in the sandbox)
 - `sandbox.md`
    - Tell Claude that it runs in a sandbox, that it must never push, and how changes get in and out
@@ -64,6 +65,15 @@
 - `commit-review.md`
    - Tell Claude to let you review the commit message and the diff in Crit before it commits
    - Put into `/etc/claude-code/CLAUDE.md` (in the sandbox)
+- `skill-reflect.md`
+   - Claude skill that starts a review of how Claude and you worked together when you type `/reflect`
+   - Claude Code also downloads this skill from your claude.ai account, so change it in both places
+     - `/reflect` runs the version from this repository
+   - Put into `/etc/claude-code/.claude/skills/reflect/SKILL.md` (in the sandbox)
+- `suggest-reflect.sh`
+   - Regularly tell Claude to suggest `/reflect` in a long session
+   - Save the state in `~/.claude/reflect-state` (in the sandbox home)
+   - Put into `/etc/claude-code/suggest-reflect.sh` (in the sandbox)
 
 ### How-To
 
