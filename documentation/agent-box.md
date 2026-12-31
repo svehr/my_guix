@@ -75,8 +75,7 @@
    - Put into `/etc/claude-code/CLAUDE.md` (in the sandbox)
 - `commit-workflow.md`
    - Tell Claude to commit new work on a new branch
-   - Tell Claude to let you review the commit message and the diff in Crit before it commits
-   - Tell Claude how to change an existing commit in a single Crit review
+   - Tell Claude to let you review changes and suggestions in Crit
    - Put into `/etc/claude-code/CLAUDE.md` (in the sandbox)
 - `skill-reflect.md`
    - Claude skill that starts a review of how Claude and you worked together when you type `/reflect`
