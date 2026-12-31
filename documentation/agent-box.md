@@ -171,6 +171,33 @@ agent-box-update.sh
 
 ### Roadmap
 
+The points are roughly sorted from most to least important.
+
+- `CLAUDE.md` in the root directory of this repository: Tell Claude that the repository is public.
+  Files and commit messages must therefore not contain secrets or private information.
+  Claude Code reads this file at the start of every session in this repository.
+- `documentation/decisions.md`: Add a file for important decisions.
+  - Reason: Without such a file, a later session could suggest the same thing again.
+    For example, we tested the rule "If a quick check can replace a guess, do the check first" and left it out because it made no difference.
+  - Avoid: Do not fill the file with small things or with facts that Claude can look up, for example which packages are installed.
+  - Consequences: Also record the important consequences of a decision.
+  - First entry: This repository is public on GitHub.
+    The consequence is that files and commit messages must not contain secrets or private information.
+  - Instructions for Claude: Add one line that says where the file is and when to read it, for example before Claude suggests a rule.
+  - `skill-reflect.md`: Let Claude ask the user for the decisions if the file is not available, for example on claude.ai.
+    Also let Claude suggest which decisions from the `/reflect` to record in the file.
+  - Limitation: Claude can read the file in other projects only if the sandbox contains it, see "`my_guix` in every sandbox".
+- `my_guix` in every sandbox: Check whether Claude needs this repository when it works on other projects.
+  - Advantages: Claude could:
+    - read `documentation/decisions.md`, for example for `/reflect`.
+    - look up what is installed on the host.
+    - change configuration files and write scripts that another project needs.
+  - Read access: This is not a problem for commits that are on GitHub because the repository is public.
+    The clone can also contain unpushed commits, so check whether they could contain anything private.
+  - Write access: Mount only a clone, as for other projects.
+    The user must review the commits before merging them because scripts and configuration from this repository run on the host, outside of the sandbox.
+  - Instructions for Claude: Also say there that the repository is public.
+  - Open question: What happens if two sessions change the same clone at the same time?
 - `agent-box-manifest.sh`: Allow adding packages to an existing package list.
   At the moment, the script only creates a new list and stops if the project already has one.
 - `writing-style.md`: Add a rule against referring to something that the reader does not know yet.
