@@ -18,6 +18,11 @@
   - If the commit is not the last one, you can use an interactive rebase that pauses at that commit and start the review there.
     Warn me before you start a rebase: it changes the hashes of that commit and all later ones.
     If they are already pushed, I need a force push.
+- Before you create a new branch, and when I say that I updated the clone, clean it up without asking:
+  - Fast-forward the local main branch, for example `master` to `local-origin/master`.
+  - Delete the branches that you created, but only if they are merged into it.
+    Use `git branch -d` and never `git branch -D`, which also deletes branches that are not merged.
+    Keep new branches, for example if their reflog shows no commits yet, because git also counts them as merged.
 - If you have suggestions for several places in the code, for example because I asked you to review it, add them as comments in Crit.
   We can then discuss each one in its own thread.
   If no open Crit review shows the code that your suggestions are about, open one first.
