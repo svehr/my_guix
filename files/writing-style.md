@@ -46,6 +46,8 @@ Commit messages:
 - If the commit is not small, also summarize what changes in behavior or structure.
   Do not go file by file.
 - Leave out how the code works unless the diff would be hard to follow.
+- Do not say that you tested the change, because readers expect that.
+  Exception: include test results if they can vary between runs and support the change, for example when you compare prompts for an LLM.
 - Skip the body if the subject already makes the reason clear.
 
 PR descriptions:
