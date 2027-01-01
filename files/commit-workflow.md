@@ -4,6 +4,15 @@
   Name the branch after the change, for example `agent-box-compare-rule`.
 - Do not commit before I have approved both the commit message and the diff in `crit`.
   Open both reviews at the same time.
+- Treat a Crit review as approved only if I approved it in Crit or say so in the chat.
+  A positive comment in a thread is only about that thread.
+  Before the approval, do not close the review and do not start work that depends on it.
+- Open only one Crit review for each thing that I review, for example a diff, a commit message or an outline.
+  If there are several commits, you can open the reviews of all commits at the same time.
+  If a new review must replace an old one, close the old one and continue its open threads in the new one.
+- While a Crit review is open, write everything about it into Crit because I usually do not read the chat then.
+  If it does not belong to a line or a thread, add a comment to the whole review.
+  In the chat, only say which reviews wait for me and mention what is not about an open Crit review.
 - When we change an existing commit, keep one Crit review open until the commit is amended.
   - You can start it with `--base-branch` (and not with `--range`) to also show uncommitted changes.
   - If the commit is not the last one, you can use an interactive rebase that pauses at that commit and start the review there.
