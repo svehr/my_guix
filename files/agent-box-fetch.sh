@@ -13,6 +13,7 @@
 # A plain `git fetch agent` would run `git upload-pack` in the clone on the host.
 # That program tries to ignore dangerous settings in the git config of the clone.
 # But the documentation of git says that some risk remains in an untrusted repository.
+# This script therefore also blocks plain git commands that use the remote "agent".
 set -eu -o pipefail
 
 fail() {
@@ -62,6 +63,13 @@ clone="$(realpath -- "$clone")"
 if [[ "$clone" != "$agents/"* ]]; then
   fail "the clone is not inside $agents: $clone"
 fi
+
+# This blocks plain git commands for the remote "agent", see agent-box-clone.sh.
+# That script sets the same options when it creates the clone.
+# We restore them here in case the git config was changed since then.
+git config remote.agent.uploadpack 'echo "Blocked because git would run in the clone outside of the sandbox, use agent-box-fetch.sh instead" >&2; false'
+git config remote.agent.receivepack 'echo "Blocked because git would run in the clone outside of the sandbox, use agent-box-update.sh instead" >&2; false'
+git config remote.agent.skipFetchAll true
 
 # `git fetch` runs this command to send the commits, and adds the path of the clone at the end.
 upload_cmd="cd ${clone@Q} \

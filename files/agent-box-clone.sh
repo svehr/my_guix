@@ -70,6 +70,17 @@ if [ -z "$remote" ]; then
   git remote add agent "$target"
 fi
 
+# This blocks plain `git fetch`, `git pull` and `git push` for the remote "agent":
+# - `git fetch` and `git pull` would run `git upload-pack` in the clone on the host.
+# - `git push` would run `git receive-pack` in the clone on the host.
+#   That program also runs the hooks of the clone, which the agent can change.
+#
+# `skipFetchAll` is needed because `git fetch --all` would otherwise fail.
+# agent-box-fetch.sh sets the same options again, so change them in both scripts.
+git config remote.agent.uploadpack 'echo "Blocked because git would run in the clone outside of the sandbox, use agent-box-fetch.sh instead" >&2; false'
+git config remote.agent.receivepack 'echo "Blocked because git would run in the clone outside of the sandbox, use agent-box-update.sh instead" >&2; false'
+git config remote.agent.skipFetchAll true
+
 # This saves the path of this repository, so that `agent-box-cd` works in the clone.
 agent-box-other-path.sh > /dev/null
 

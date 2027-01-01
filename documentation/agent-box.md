@@ -22,6 +22,7 @@
     - The agent can change the git config of the clone
     - `git upload-pack` tries to ignore dangerous settings, but the documentation of git says that some risk remains
     - The script runs `git upload-pack` inside the sandbox instead
+    - Plain git commands for the remote `agent` are blocked, see [below](#plain-git-commands-for-the-remote-agent-are-blocked-on-the-host)
 - `agent-box-update.sh`
   - Update the agent clone
 - `agent-box-reviews.sh`
@@ -168,6 +169,29 @@ Run this on the host, for example after you have pushed or fetched other changes
 cd PATH/TO/SOME/PROJECT
 agent-box-update.sh
 ```
+
+### Plain git commands for the remote `agent` are blocked on the host
+
+`git fetch`, `git pull` and `git push` start a second git program in the repository that they connect to.
+For the remote `agent`, this program would run in the clone, but on the host and not in the sandbox:
+
+- `git push` starts `git receive-pack`, which also runs the hooks of the clone.
+  The agent can change these hooks and could thus run any program on the host.
+- `git fetch` and `git pull` start `git upload-pack`.
+  It tries to ignore dangerous settings of the clone, but the documentation of git says that some risk remains.
+
+This can easily happen by accident.
+For example, `git switch BRANCH` creates a local branch that tracks `agent/BRANCH` if no other remote has a branch with that name.
+Plain `git pull` and `git push` then use the clone.
+
+`agent-box-clone.sh` and `agent-box-fetch.sh` therefore set these options in the git config of the original repository:
+
+- `remote.agent.uploadpack` and `remote.agent.receivepack`: Print which script to use and fail.
+- `remote.agent.skipFetchAll`: Let `git fetch --all` skip the clone because it would otherwise fail.
+
+Our scripts still work because they pass their own command, which runs git inside the sandbox.
+
+Git commands that use the path of the clone instead of the name `agent` are not blocked.
 
 ### Roadmap
 
