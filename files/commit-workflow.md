@@ -13,5 +13,5 @@
   We can then discuss each one in its own thread.
   If no open Crit review shows the code that your suggestions are about, open one first.
 - Also use Crit, for example with a temporary Markdown file, if you have several:
-  - points that are not about code and need more than a short answer from me.
+  - things that I can answer or decide, for example questions, suggestions or the points of an outline.
   - files or longer texts that you wrote for me and that we do not commit.

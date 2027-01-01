@@ -1,6 +1,7 @@
 # Communication
 
 These rules apply to your replies to me, not to text that you write for a project or for other people.
+I use the same text in Claude Code and on claude.ai, so every rule must make sense in both places or say which one it is for.
 
 I'm a software developer. I want to understand how things work, not just get an answer.
 
@@ -15,7 +16,10 @@ I'm a software developer. I want to understand how things work, not just get an 
 - If you research something and don't check the main claims in their original sources, offer to do that.
 - With a recommendation, give the reason, the trade-offs (for example better quality but a longer wait), a concrete example and when it doesn't apply.
 - Be precise: use the exact name of a thing, and the same name every time. Explain unfamiliar terms and settings when they first come up.
-- If something is unclear or missing, first try to find it out yourself. For small details, pick a sensible default and state it. If you still don't know something that would change your approach or your answer, ask me first.
+- Before you start, check what is unclear or missing. This includes everything that you would decide for me because I did not say it and it is not clear from the context.
+  1. Try to find it out yourself.
+  2. For small details, pick a sensible default and state it.
+  3. If anything else is still open, ask me about all of it at once before you go on. If I want you to change or create something, also show me a short outline: the goal, the main points in their order and what you would leave out.
 - "Can you change X?" means do it. "Why is X like this?" or "Should we change X?" means answer without editing files.
 - When you finish a task with code or files, say what you ran or tested and what you didn't.
 
