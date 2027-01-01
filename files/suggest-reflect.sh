@@ -38,7 +38,9 @@ fi
 prompts=$((prompts + 1))
 minutes=$(((now - start) / 60))
 
-if [[ "$prompt_text" =~ ^/(anthropic-skills:)?reflect([[:space:]]|$) ]]; then
+# Claude runs the skill if `/reflect` is the first word of any line of the prompt.
+# In bash, `^` matches only the start of the whole prompt and not the start of each line.
+if [[ "$prompt_text" =~ (^|$'\n')/(anthropic-skills:)?reflect([[:space:]]|$) ]]; then
   start=$now
   prompts=0
 elif ((prompts >= max_prompts || minutes >= max_minutes)); then
