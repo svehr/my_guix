@@ -15,14 +15,18 @@
   - Print the path of the agent clone, or of the original repository if you are in the clone
   - Use the function `agent-box-cd` from `.bashrc` to change to that directory
 - `agent-box-fetch.sh`
-  - Fetch the agent's commits and create or fast-forward the local branch of the same name
-  - Use the branch with the most recent commit, or select one in `dmenu` with `-i`
-  - Replace a local branch that has diverged with `-f`
+  - Fetch all branches of the agent into `agent/*`
+  - Print the name of the branch with the most recent commit, or of the one that you select in `dmenu` with `-i`
+  - Like `git fetch`, it does not change your local branches
   - Use this instead of `git fetch agent`, which runs `git upload-pack` in the clone on the host
     - The agent can change the git config of the clone
     - `git upload-pack` tries to ignore dangerous settings, but the documentation of git says that some risk remains
     - The script runs `git upload-pack` inside the sandbox instead
     - Plain git commands for the remote `agent` are blocked, see [below](#plain-git-commands-for-the-remote-agent-are-blocked-on-the-host)
+- `agent-box-pull.sh`
+  - Fast-forward your current branch to a branch of the agent and run `agent-box-update.sh` afterwards
+  - The branch with the most recent commit is chosen or can be selected in `dmenu` with `-i`
+  - If the branches have diverged, only update the clone and fail, or replace your current branch with `-f`
 - `agent-box-update.sh`
   - Update the agent clone
 - `agent-box-reviews.sh`
@@ -105,10 +109,13 @@ agent-box-clone.sh
 agent-box-cd
 agent-box.sh claude
 
-# In the original repository: get the commits, push them and update the clone
+# In the original repository: fast-forward the current branch to the agent's branch
 agent-box-cd
-agent-box-fetch.sh
+agent-box-pull.sh
+
+# Check or test the changes on the host if necessary and push them
 git push REMOTE BRANCH
+# Make the clone aware of the push
 agent-box-update.sh
 ```
 
@@ -150,20 +157,48 @@ Run this on the host, or press `s-r` in StumpWM.
 agent-box-reviews.sh
 ```
 
-#### Fetch and push the agent's changes
+#### Merge the agent's changes into your branch
 
 Run this on the host.
+It also updates the clone.
 
 ```sh
 cd PATH/TO/SOME/PROJECT
-# Fetch the branch with the most recent commit, or select one with `-i`
-agent-box-fetch.sh
-git push REMOTE BRANCH
+git switch master
+# Pull into host's master: the clone's branch with the most recent commit, or select one with `-i`
+agent-box-pull.sh
+git push REMOTE master
+```
+
+If `master` and the agent's branch have diverged, `agent-box-pull.sh` fails.
+Ask the agent to rebase its branch and run `agent-box-pull.sh` again.
+
+#### Fetch the agent's branches
+
+Run this on the host.
+It creates a local branch that tracks the agent's branch with the most recent commit.
+Use `agent-box-fetch.sh -i` to select another branch.
+
+```sh
+cd PATH/TO/SOME/PROJECT
+branch="$(agent-box-fetch.sh)"
+git switch "$branch"
+git push REMOTE "$branch"
+```
+
+Update this local branch later:
+
+```sh
+git switch BRANCH
+agent-box-pull.sh
+# If the agent has amended or rebased the branch
+agent-box-pull.sh -f
 ```
 
 #### Update the clone
 
 Run this on the host, for example after you have pushed or fetched other changes.
+`agent-box-pull.sh` also updates the clone, but it cannot know about a later `git push`.
 
 ```sh
 cd PATH/TO/SOME/PROJECT

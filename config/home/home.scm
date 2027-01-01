@@ -265,6 +265,9 @@
                (".local/bin/agent-box-fetch.sh"
                 ,(local-file (path-to-files "agent-box-fetch.sh")
                              "agent-box-fetch.sh" #:recursive? #t))
+               (".local/bin/agent-box-pull.sh"
+                ,(local-file (path-to-files "agent-box-pull.sh")
+                             "agent-box-pull.sh" #:recursive? #t))
                (".local/bin/agent-box-other-path.sh"
                 ,(local-file (path-to-files "agent-box-other-path.sh")
                              "agent-box-other-path.sh" #:recursive? #t))

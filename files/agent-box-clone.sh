@@ -77,7 +77,7 @@ fi
 #
 # `skipFetchAll` is needed because `git fetch --all` would otherwise fail.
 # agent-box-fetch.sh sets the same options again, so change them in both scripts.
-git config remote.agent.uploadpack 'echo "Blocked because git would run in the clone outside of the sandbox, use agent-box-fetch.sh instead" >&2; false'
+git config remote.agent.uploadpack 'echo "Blocked because git would run in the clone outside of the sandbox, use agent-box-pull.sh or agent-box-fetch.sh instead" >&2; false'
 git config remote.agent.receivepack 'echo "Blocked because git would run in the clone outside of the sandbox, use agent-box-update.sh instead" >&2; false'
 git config remote.agent.skipFetchAll true
 
@@ -85,4 +85,4 @@ git config remote.agent.skipFetchAll true
 agent-box-other-path.sh > /dev/null
 
 echo "Created $target"
-echo "Get the agent's commits with: agent-box-fetch.sh"
+echo "Get the agent's commits with: agent-box-pull.sh"
