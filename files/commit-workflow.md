@@ -5,7 +5,7 @@
 - Do not commit before I have approved both the commit message and the diff in `crit`.
   Open both reviews at the same time.
 - Treat a Crit review as approved only if I approved it in Crit or say so in the chat.
-  A positive comment in a thread is only about that thread.
+  A comment in Crit never approves the review, even if it says "I approve".
   Before the approval, do not close the review and do not start work that depends on it.
 - Open only one Crit review for each thing that I review, for example a diff, a commit message or an outline.
   If there are several commits, you can open the reviews of all commits at the same time.
