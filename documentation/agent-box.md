@@ -172,6 +172,8 @@ agent-box-update.sh
 ### Roadmap
 
 The points are roughly sorted from most to least important.
+Each point is a short outline: the major points of what should be done and why, known risks and open questions.
+Leave out details that can be decided when somebody starts working on the point.
 
 - `CLAUDE.md` in the root directory of this repository: Tell Claude that the repository is public.
   Files and commit messages must therefore not contain secrets or private information.
